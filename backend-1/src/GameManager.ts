@@ -22,6 +22,7 @@ export class GameManager {
   private addHandler(socket: WebSocket) {
     socket.on("message", (message) => {
       const data = JSON.parse(message.toString());
+      console.log("data", data);
       switch (data.type) {
         case INIT_GAME:
           if (this.pendingUser) {
@@ -41,7 +42,7 @@ export class GameManager {
           );
           if (game) {
             console.log("inside make move");
-            game.makeMove(socket, data.move);
+            game.makeMove(socket, data.payload.move);
           }
           break;
       }

@@ -20,6 +20,7 @@ class GameManager {
     addHandler(socket) {
         socket.on("message", (message) => {
             const data = JSON.parse(message.toString());
+            console.log("data", data);
             switch (data.type) {
                 case message_1.INIT_GAME:
                     if (this.pendingUser) {
@@ -38,7 +39,7 @@ class GameManager {
                     const game = this.games.find((game) => game.player1 === socket || game.player2 === socket);
                     if (game) {
                         console.log("inside make move");
-                        game.makeMove(socket, data.move);
+                        game.makeMove(socket, data.payload.move);
                     }
                     break;
             }
